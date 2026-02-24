@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}EngineHub — Professional Engine Service & Repair{% endblock %}
+
+{% block content %}
+
+<!-- ========== HERO SECTION ========== -->
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-badge">
+            <i class="fas fa-bolt"></i> &nbsp;Trusted by 10,000+ vehicle owners
+        </span>
+        <h1 class="hero-title">
+            Expert Engine<br>
+            <span class="gradient-text">Service & Repair</span>
+        </h1>
+        <p class="hero-subtitle">
+            Book your vehicle service online in seconds. Our certified mechanics 
+            deliver fast, reliable, and affordable engine care — right when you need it.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn-primary-custom">
+                <i class="fas fa-rocket"></i> Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="btn-outline-custom">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FEATURES SECTION ========== -->
+<section class="features-section">
+    <div class="container">
+        <p class="section-label">Why Choose Us</p>
+        <h2 class="section-title">Built for Speed, Trust & Quality</h2>
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gauge-high"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Book a service in under 60 seconds. Get instant confirmations and real-time status updates.</p>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-gear"></i>
+                    </div>
+                    <h3>Expert Mechanics</h3>
+                    <p>Our certified professionals have 15+ years of experience across all vehicle types.</p>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Affordable Pricing</h3>
+                    <p>Transparent pricing with no hidden charges. Get quality repairs at competitive rates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

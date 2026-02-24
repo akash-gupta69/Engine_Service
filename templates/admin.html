@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel — EngineHub{% endblock %}
+
+{% block content %}
+
+<div class="table-wrapper" style="padding-top: 20px; padding-bottom: 40px;">
+    <div class="table-header">
+        <h2><i class="fas fa-shield-halved"></i> Admin Panel</h2>
+        <p>Manage and update the status of all service requests</p>
+    </div>
+
+    {% if services %}
+    <div class="table-card">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Vehicle</th>
+                    <th>Problem</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <form method="post">
+                        <td data-label="ID">#{{ service['id'] }}</td>
+                        <td data-label="User">{{ service['username'] }}</td>
+                        <td data-label="Vehicle">{{ service['vehicle_type'] }}</td>
+                        <td data-label="Problem">{{ service['problem'] }}</td>
+                        <td data-label="Date">{{ service['service_date'] }}</td>
+                        <td data-label="Status">
+                            <select name="status" class="admin-status-select">
+                                <option {% if service['status'] == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option {% if service['status'] == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                <option {% if service['status'] == 'Completed' %}selected{% endif %}>Completed</option>
+                            </select>
+                        </td>
+                        <td data-label="Action">
+                            <input type="hidden" name="service_id" value="{{ service['id'] }}">
+                            <button type="submit" class="btn-update">
+                                <i class="fas fa-check"></i> Update
+                            </button>
+                        </td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>No Service Requests</h3>
+        <p>There are no service requests to manage at this time.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

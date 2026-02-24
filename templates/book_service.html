@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Service — EngineHub{% endblock %}
+
+{% block content %}
+
+<div class="booking-wrapper" style="padding-top: 20px; padding-bottom: 40px;">
+    <div class="booking-card">
+        <div class="booking-icon">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+        <h2>Book Engine Service</h2>
+        <p class="booking-subtitle">Fill in the details below to schedule your repair</p>
+
+        <form method="post">
+            <!-- Vehicle Type -->
+            <div class="form-group">
+                <label for="vehicle_type">Vehicle Type</label>
+                <div class="input-group-custom">
+                    <select name="vehicle_type" id="vehicle_type" class="input-no-icon" required>
+                        <option value="" disabled selected>Select your vehicle</option>
+                        <option value="Car">🚗 Car</option>
+                        <option value="Bike">🏍️ Bike</option>
+                        <option value="Truck">🚛 Truck</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Problem Description -->
+            <div class="form-group">
+                <label for="problem">Problem Description</label>
+                <div class="input-group-custom">
+                    <input type="text" id="problem" name="problem" placeholder="e.g. Engine overheating, strange noise..." required>
+                </div>
+            </div>
+
+            <!-- Service Date & Time -->
+            <div class="form-group">
+                <label for="service_date">Preferred Date & Time</label>
+                <div class="input-group-custom">
+                    <input type="datetime-local" id="service_date" name="service_date"
+                           onclick="this.showPicker()" required
+                           style="cursor: pointer;">
+                </div>
+            </div>
+
+            <button type="submit" class="form-submit">
+                Submit Booking
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Set minimum date-time to right now (prevent booking in the past)
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('service_date').min = `${year}-${month}-${day}T${hours}:${minutes}`;
+</script>
+
+{% endblock %}

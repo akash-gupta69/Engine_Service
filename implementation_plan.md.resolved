@@ -1,0 +1,108 @@
+# Engine Service App — Premium UI Redesign
+
+A complete visual overhaul of the Engine Service App, transforming basic unstyled templates into a modern, premium-feeling automotive service platform with a dark theme, glassmorphism effects, smooth animations, and responsive design using **Bootstrap 5**, **Google Fonts (Inter)**, **Font Awesome 6** icons, and **custom CSS**.
+
+## User Review Required
+
+> [!IMPORTANT]
+> I will also fix several bugs in [app.py](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py) that would prevent the app from running correctly:
+> - `rediret` → `redirect` typo in the logout route
+> - [my_service()](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py#145-157) renders [admin.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/admin.html) instead of [my_service.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/my_service.html)
+> - SQL query references table [service](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py#145-157) instead of `services`
+> - Missing tuple trailing comma in [my_service()](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py#145-157) SQL params
+
+## Proposed Changes
+
+### Static Assets
+
+#### [MODIFY] [style.css](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/static/style.css)
+
+Complete rewrite with a premium dark automotive theme:
+- **Color palette**: Deep dark backgrounds (`#0f0f1a`, `#1a1a2e`), electric blue accents (`#00d4ff`), vibrant gradients
+- **Typography**: Google Font "Inter" with refined weight hierarchy
+- **Glassmorphism**: Frosted-glass cards, navbar, and form containers with `backdrop-filter`
+- **Animations**: Fade-in keyframes, hover scales, gradient shifts, glowing shadows
+- **Responsive**: Fully mobile-friendly with media queries
+- **Components**: Styled tables, form inputs, buttons, status badges, hero sections, dashboard cards, footer
+
+---
+
+### Templates
+
+#### [MODIFY] [base.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/base.html)
+
+- Add Bootstrap 5 CDN, Font Awesome 6 CDN, Google Fonts (Inter) CDN
+- Redesign navbar: glassmorphic sticky navbar with logo icon, conditional links (show Login/Register when logged out, Dashboard/Book/My Services/Admin/Logout when logged in)
+- Add animated footer with branding and social links
+- Wrap content block in a styled container
+
+#### [MODIFY] [index.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/index.html)
+
+- Full-viewport hero section with animated gradient background
+- Large headline + subtitle with fade-in animations
+- Two CTA buttons (Register, Login) with glow effects
+- Feature cards section (Fast Service, Expert Mechanics, Affordable Pricing) with icons
+
+#### [MODIFY] [login.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/login.html)
+
+- Centered glassmorphism auth card
+- Styled form inputs with icons (user, lock)
+- Gradient submit button with hover animation
+- Link to register page
+
+#### [MODIFY] [register.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/register.html)
+
+- Same glassmorphism auth card style as login
+- Styled inputs with icons
+- Link to login page
+
+#### [MODIFY] [dashboard.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/dashboard.html)
+
+- Welcome banner with animated gradient
+- Quick-action cards grid: Book Service, My Services, Admin Panel
+- Each card has icon, title, description, and CTA button
+
+#### [MODIFY] [book_service.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/book_service.html)
+
+- Glassmorphism form card
+- Styled select dropdown, text input, date picker
+- Icons for each field
+- Gradient submit button
+
+#### [MODIFY] [my_service.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/my_service.html)
+
+- Styled table with dark theme, hover rows
+- Status column uses colored badges (Pending=yellow, In Progress=blue, Completed=green)
+- Empty-state message when no services exist
+
+#### [MODIFY] [admin.html](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/templates/admin.html)
+
+- Same styled table as My Services
+- Styled select dropdown for status updates
+- Gradient update button per row
+
+---
+
+### Backend Bug Fixes
+
+#### [MODIFY] [app.py](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py)
+
+- Line 153: [service](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py#145-157) → `services` (correct table name)
+- Line 153: [(session["user_id"])](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py#78-98) → [(session["user_id"],)](file:///c:/Users/akash/OneDrive/Desktop/python_Development/engine_servie_app/app.py#78-98) (tuple fix)
+- Line 156: `render_template("admin.html"` → `render_template("my_service.html"` (correct template)
+- Line 189: `rediret` → `redirect` (typo fix)
+
+## Verification Plan
+
+### Manual Verification (run the app and visually check each page)
+
+1. **Start the server**: Run `python app.py` from the project directory
+2. **Home page** (`/`): Verify hero section, animated gradient, CTA buttons, feature cards, footer
+3. **Register** (`/register`): Verify glassmorphism card, form fields with icons, register a new user
+4. **Login** (`/login`): Verify glassmorphism card, log in with the registered user
+5. **Dashboard** (`/dashboard`): Verify welcome banner, quick-action cards
+6. **Book Service** (`/book_service`): Verify form styling, submit a service request
+7. **My Services** (`/my_service`): Verify styled table with the submitted service
+8. **Admin** (`/admin`): Verify admin table with status update dropdown
+9. **Logout** (`/logout`): Verify redirect to home page (confirms typo fix)
+10. **Responsive**: Resize browser to check mobile layout

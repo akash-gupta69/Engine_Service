@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us — EngineHub{% endblock %}
+
+{% block content %}
+
+<div class="contact-wrapper">
+    <div class="container">
+
+        <div class="contact-header">
+            <h1><i class="fas fa-headset"></i> Get in Touch</h1>
+            <p>Have questions or need support? We're here to help!</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Contact Info Cards -->
+            <div class="col-md-5">
+                <div class="contact-info-stack">
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon blue">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>123 Engine Street, Auto District<br>Bangalore, Karnataka 560001</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon green">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 98765 43210<br>Mon–Sat, 9 AM – 7 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon purple">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>support@enginehub.com<br>We reply within 24 hours</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-info-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Monday — Saturday<br>9:00 AM — 7:00 PM IST</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-md-5">
+                <div class="contact-form-card">
+                    <h3><i class="fas fa-paper-plane"></i> Send a Message</h3>
+                    <form method="post">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <div class="input-group-custom">
+                                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact_email">Email Address</label>
+                            <div class="input-group-custom">
+                                <input type="email" id="contact_email" name="email" placeholder="your@email.com" required>
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <div class="input-group-custom">
+                                <textarea id="message" name="message" rows="5" 
+                                          placeholder="How can we help you?" required
+                                          style="padding-left: 16px;"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane"></i> &nbsp;Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

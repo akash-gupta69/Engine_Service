@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — EngineHub{% endblock %}
+
+{% block content %}
+
+<!-- ========== WELCOME HEADER ========== -->
+<div class="dashboard-header">
+    <p class="welcome-text">Welcome back</p>
+    <h1>Hello, <span class="text-gradient">{{ username }}</span> 👋</h1>
+    <p class="dashboard-subtitle">Manage your engine services from one place</p>
+</div>
+
+<!-- ========== STAT CARDS ========== -->
+<div class="stats-row">
+    <div class="container">
+        <div class="row g-3 justify-content-center">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-number">{{ stats.total }}</div>
+                    <div class="stat-label">Total Services</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card stat-pending">
+                    <div class="stat-number">{{ stats.pending }}</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card stat-progress">
+                    <div class="stat-number">{{ stats.in_progress }}</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card stat-completed">
+                    <div class="stat-number">{{ stats.completed }}</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== QUICK ACTION CARDS ========== -->
+<div class="dashboard-cards">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+
+            <!-- Book Service Card -->
+            <div class="col-md-3">
+                <div class="dash-card">
+                    <div class="dash-card-icon blue">
+                        <i class="fas fa-calendar-plus"></i>
+                    </div>
+                    <h3>Book a Service</h3>
+                    <p>Schedule a new engine service for your vehicle in just a few clicks.</p>
+                    <a href="{{ url_for('book_service') }}" class="btn-primary-custom btn-sm-custom">
+                        <i class="fas fa-plus"></i> Book Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- My Services Card -->
+            <div class="col-md-3">
+                <div class="dash-card">
+                    <div class="dash-card-icon purple">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h3>My Services</h3>
+                    <p>View and track all your submitted service requests and status.</p>
+                    <a href="{{ url_for('my_service') }}" class="btn-primary-custom btn-sm-custom">
+                        <i class="fas fa-eye"></i> View All
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Card -->
+            <div class="col-md-3">
+                <div class="dash-card">
+                    <div class="dash-card-icon teal">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>My Profile</h3>
+                    <p>View your account details, update info, or change your password.</p>
+                    <a href="{{ url_for('profile') }}" class="btn-primary-custom btn-sm-custom">
+                        <i class="fas fa-user-pen"></i> Edit Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Card -->
+            <div class="col-md-3">
+                <div class="dash-card">
+                    <div class="dash-card-icon orange">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Get Support</h3>
+                    <p>Have questions? Reach out to our support team anytime.</p>
+                    <a href="{{ url_for('contact') }}" class="btn-primary-custom btn-sm-custom">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

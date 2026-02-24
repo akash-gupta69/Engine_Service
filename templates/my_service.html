@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}My Services — EngineHub{% endblock %}
+
+{% block content %}
+
+<div class="table-wrapper" style="padding-top: 20px; padding-bottom: 40px;">
+    <div class="table-header">
+        <h2><i class="fas fa-list-check"></i> My Service Requests</h2>
+        <p>Track all your submitted engine service bookings below</p>
+    </div>
+
+    {% if services %}
+    <div class="table-card">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vehicle</th>
+                    <th>Problem</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for service in services %}
+                <tr>
+                    <td data-label="ID">#{{ service['id'] }}</td>
+                    <td data-label="Vehicle">{{ service['vehicle_type'] }}</td>
+                    <td data-label="Problem">{{ service['problem'] }}</td>
+                    <td data-label="Date">{{ service['service_date'] }}</td>
+                    <td data-label="Status">
+                        {% if service['status'] == 'Completed' %}
+                            <span class="status-badge status-completed">{{ service['status'] }}</span>
+                        {% elif service['status'] == 'In Progress' %}
+                            <span class="status-badge status-progress">{{ service['status'] }}</span>
+                        {% else %}
+                            <span class="status-badge status-pending">{{ service['status'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td data-label="Action">
+                        {% if service['status'] == 'Pending' %}
+                            <a href="{{ url_for('cancel_service', service_id=service['id']) }}" 
+                               class="btn-cancel"
+                               onclick="return confirm('Are you sure you want to cancel this service?')">
+                                <i class="fas fa-times-circle"></i> Cancel
+                            </a>
+                        {% else %}
+                            <span class="text-muted-small">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <h3>No Services Yet</h3>
+        <p>You haven't booked any engine service yet. Let's fix that!</p>
+        <a href="{{ url_for('book_service') }}" class="btn-primary-custom btn-sm-custom">
+            <i class="fas fa-plus"></i> Book Your First Service
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

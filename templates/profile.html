@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile — EngineHub{% endblock %}
+
+{% block content %}
+
+<div class="profile-wrapper">
+    <div class="container">
+
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <h1>{{ user['username'] }}</h1>
+            <p class="profile-meta">
+                <i class="fas fa-calendar"></i> Member since {{ user['created_at'][:10] if user['created_at'] else 'N/A' }}
+                &nbsp;•&nbsp;
+                <i class="fas fa-wrench"></i> {{ service_count }} service(s) booked
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Profile Info Card -->
+            <div class="col-md-6">
+                <div class="profile-card">
+                    <h3><i class="fas fa-id-card"></i> Account Details</h3>
+                    <form method="post">
+                        <input type="hidden" name="action" value="update_profile">
+
+                        <div class="form-group">
+                            <label for="username_display">Username</label>
+                            <div class="input-group-custom">
+                                <input type="text" id="username_display" value="{{ user['username'] }}" disabled>
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <div class="input-group-custom">
+                                <input type="email" id="email" name="email" 
+                                       value="{{ user['email'] or '' }}" 
+                                       placeholder="your@email.com">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <div class="input-group-custom">
+                                <input type="tel" id="phone" name="phone" 
+                                       value="{{ user['phone'] or '' }}" 
+                                       placeholder="+91 98765 43210">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-save"></i> &nbsp;Save Changes
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Change Password Card -->
+            <div class="col-md-6">
+                <div class="profile-card">
+                    <h3><i class="fas fa-key"></i> Change Password</h3>
+                    <form method="post">
+                        <input type="hidden" name="action" value="change_password">
+
+                        <div class="form-group">
+                            <label for="current_password">Current Password</label>
+                            <div class="input-group-custom">
+                                <input type="password" id="current_password" name="current_password" 
+                                       placeholder="Enter current password" required>
+                                <i class="fas fa-lock"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new_password">New Password</label>
+                            <div class="input-group-custom">
+                                <input type="password" id="new_password" name="new_password" 
+                                       placeholder="Enter new password (min 4 chars)" required minlength="4">
+                                <i class="fas fa-lock-open"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm_new_password">Confirm New Password</label>
+                            <div class="input-group-custom">
+                                <input type="password" id="confirm_new_password" name="confirm_new_password" 
+                                       placeholder="Re-enter new password" required>
+                                <i class="fas fa-shield-halved"></i>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="form-submit btn-secondary-submit">
+                            <i class="fas fa-rotate"></i> &nbsp;Update Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
